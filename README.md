@@ -81,13 +81,40 @@ UART configuration: 9600 baud, 8 data bits, no parity, 1 stop bit (8N1).
 - UART communication
 - Git and GitHub
 
+
+
 ## Verification and Testing
 
-- 79 Python test cases passed.
-- Verilog traffic parser testbench passed.
-- Verilog top-level integration testbench passed.
-- RTL synthesis completed successfully in Xilinx Vivado 2018.2.
-- Python-generated traffic packets were cross-verified with the Verilog parser.
+CrossFlow was verified through Python unit testing, Verilog simulation, and RTL synthesis.
+
+| Verification | Result |
+|---|---|
+| Python test suite | 79/79 tests passed |
+| Traffic parser testbench | Passed |
+| Top-level integration testbench | Passed |
+| RTL synthesis (Vivado 2018.2) | Successful |
+| Python-to-Verilog packet cross-verification | Passed |
+
+### Synthesis Resource Utilization
+
+| Resource | Utilization |
+|---|---:|
+| Slice LUTs | 115 |
+| Slice Registers | 124 |
+| Bonded IOB | 10 |
+| BUFGCTRL | 1 |
+
+*Resource figures are from the Vivado synthesis report for the current design.*
+
+### Verification Scope
+
+- Valid and invalid UART packet handling.
+- Traffic-density decoding and phase-demand calculation.
+- Emergency and pedestrian request handling.
+- Traffic-light state transitions and safety sequencing.
+- Adaptive green-time calculation.
+- Python-generated packet decoding in the Verilog parser.
+
 
 ## Current Limitations
 
