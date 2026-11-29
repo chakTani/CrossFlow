@@ -1,0 +1,40 @@
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+venv/
+.venv/
+env/
+
+# YOLO model weights
+*.pt
+
+# Generated outputs
+runs/
+outputs/
+*.log
+
+# Test and coverage artifacts
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Vivado generated files
+.Xil/
+*.jou
+*.log
+*.str
+*.wdb
+*.vcd
+*.bit
+*.bin
+*.ltx
+
+# IDE and OS files
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
