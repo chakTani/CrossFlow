@@ -134,5 +134,3 @@ CrossFlow was verified through Python unit testing, Verilog simulation, and RTL 
 - The FPGA design has been simulated and synthesized but has not yet been tested on a physical FPGA board.
 - Physical UART communication with an FPGA has not yet been demonstrated.
 - Vehicle detection and traffic-density estimation require further validation using real-world traffic footage.
-
-ther hardware validation and real-world testing remain future work.
