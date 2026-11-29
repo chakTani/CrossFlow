@@ -47,6 +47,19 @@ flowchart TD
 - Finite-state-machine-based traffic signal sequencing.
 
 
+## Project Status
+
+<badge color="success">Software testing and RTL simulation completed</badge>
+
+- [x] Python vehicle detection and density estimation
+- [x] UART packet generation and parsing
+- [x] Verilog traffic-control architecture
+- [x] Emergency and pedestrian request handling
+- [x] Python regression testing (79/79 passed)
+- [x] Verilog integration simulation
+- [x] Vivado RTL synthesis
+- [ ] Physical FPGA hardware validation
+
 
 ## Traffic Control Logic
 
@@ -122,8 +135,4 @@ CrossFlow was verified through Python unit testing, Verilog simulation, and RTL 
 - Physical UART communication with an FPGA has not yet been demonstrated.
 - Vehicle detection and traffic-density estimation require further validation using real-world traffic footage.
 
-## Project Status
-
-**RTL simulation, Python testing, and synthesis completed.**
-
-Further hardware validation and real-world testing remain future work.
+ther hardware validation and real-world testing remain future work.
