@@ -9,23 +9,44 @@ It detects vehicles approaching a four-way intersection, estimates traffic densi
 
 The controller uses traffic demand, emergency requests, and pedestrian requests to determine signal transitions while maintaining safe traffic-light sequencing.
 
+
+
 ## System Architecture
 
-**Python Software Layer**
-- Vehicle detection using YOLOv8n.
-- Image processing using OpenCV.
-- Four-region traffic density estimation.
-- Traffic packet generation.
-- UART transmission interface.
+CrossFlow consists of two major layers connected through UART communication.
 
-**Verilog Hardware Layer**
-- Phase demand calculation.
-- Traffic phase priority selection.
-- Emergency request management.
-- Pedestrian request management.
-- Adaptive green-time calculation.
-- Traffic signal finite-state machine.
-- UART receiver and packet parser.
+```mermaid
+flowchart TD
+    A[Camera / Input Image] --> B[YOLOv8n Vehicle Detection]
+    B --> C[OpenCV ROI Assignment]
+    C --> D[Traffic Density Estimation]
+    D --> E[Traffic Packet Generation]
+    E --> F[UART Transmitter]
+    F --> G[UART Receiver - Verilog]
+    G --> H[Traffic Packet Parser]
+    H --> I[Phase Demand Calculator]
+    I --> J[Phase Priority Selector]
+    J --> K[Adaptive Green-Time Calculator]
+    K --> L[Traffic FSM]
+    M[Emergency Requests] --> L
+    N[Pedestrian Requests] --> L
+    L --> O[Traffic Light Signal Outputs]
+```
+
+### Software Layer
+- Vehicle detection using YOLOv8n.
+- Region-of-interest assignment using OpenCV.
+- Traffic density classification for four approaches.
+- Packet generation and UART transmission.
+
+### FPGA-Oriented Hardware Layer
+- UART reception and packet parsing.
+- Phase demand calculation and priority selection.
+- Emergency and pedestrian request management.
+- Adaptive timer and green-time control.
+- Finite-state-machine-based traffic signal sequencing.
+
+
 
 ## Traffic Control Logic
 
